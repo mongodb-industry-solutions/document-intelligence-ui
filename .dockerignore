@@ -43,6 +43,11 @@ coverage.xml
 .DS_Store
 Thumbs.db
 
+# Local secrets must never enter an image
+**/.env
+**/.env.*
+!**/.env.example
+
 # Node modules
 node_modules/
 npm-debug.log

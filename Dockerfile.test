@@ -1,0 +1,16 @@
+FROM node:26-bookworm-slim
+WORKDIR /app
+
+COPY frontend/package*.json ./
+
+RUN npm ci --legacy-peer-deps
+RUN npx playwright install --with-deps chromium
+
+# Copy all frontend files INCLUDING tests and playwright.config.mjs
+COPY frontend/ ./
+
+# Build the application (playwright.config.mjs starts it with `npm run start`)
+RUN npm run build
+ENV APP_NAME=document-intelligence-ui
+ENV ENV_NAME=staging
+CMD ["npx", "playwright", "test", "tests"]
