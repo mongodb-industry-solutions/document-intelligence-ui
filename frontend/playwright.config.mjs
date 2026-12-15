@@ -60,7 +60,7 @@ export default defineConfig({
      it boots `next start` (port 8080, see package.json) against the build the
      pipeline just produced, then tears it down. */
   webServer: {
-    command: process.env.CI ? 'npm run start' : 'npm run dev',
+    command: process.env.CI ? 'npm run start' : 'npx next dev --turbopack --port 3000',
     url: process.env.CI ? 'http://localhost:8080' : 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
