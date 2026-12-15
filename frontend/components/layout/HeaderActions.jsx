@@ -1,16 +1,16 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Icon from "@leafygreen-ui/icon";
 import { Body } from "@leafygreen-ui/typography";
 import UserMenu from "./UserMenu";
 import styles from "./HeaderActions.module.css";
 
-// Browser-facing URL of the standalone BIAN Data Model Explorer. A NEXT_PUBLIC_*
-// var so it can be read here in a client component; baked at build time (see
-// Dockerfile.frontend / .drone.yml). Unset (local dev) → deployed staging
-// explorer, since this repo's docker-compose does not run the explorer.
-const BIAN_MODEL_URL =
-  process.env.NEXT_PUBLIC_BIAN_MODEL_URL ||
+// Browser-facing URL of the standalone BIAN Data Model Explorer. Resolved at
+// runtime from /api/config (BIAN_MODEL_URL in environment/*.yaml) so the same
+// image works in staging and prod. Falls back to the deployed staging explorer
+// for local dev, since this repo's docker-compose does not run the explorer.
+const DEFAULT_BIAN_MODEL_URL =
   "https://leafy-bank-bian-model.industrysolutions.staging.corp.mongodb.com";
 
 /**
@@ -18,10 +18,21 @@ const BIAN_MODEL_URL =
  * Model Explorer (with this demo's lens) and the switch-user panel.
  */
 export default function HeaderActions() {
+  const [bianModelUrl, setBianModelUrl] = useState(DEFAULT_BIAN_MODEL_URL);
+
+  useEffect(() => {
+    fetch("/api/config")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((config) => {
+        if (config?.bianModelUrl) setBianModelUrl(config.bianModelUrl);
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div className={styles.actions}>
       <a
-        href={`${BIAN_MODEL_URL}/bian-data-model?demo=document-intelligence`}
+        href={`${bianModelUrl}/bian-data-model?demo=document-intelligence`}
         target="_blank"
         rel="noopener noreferrer"
         className={styles.bianModelLink}
