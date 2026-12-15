@@ -207,6 +207,8 @@ frontend/.yarn/*
 
 # Testing
 frontend/coverage
+frontend/test-results/
+frontend/playwright-report/
 
 # Next.js
 frontend/.next/
