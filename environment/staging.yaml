@@ -1,0 +1,29 @@
+# Kanopy security and ownership (requires web-app chart v4.30.0+)
+security:
+  dataClassification: "Internal"
+  dataDesignation: ["MI"]
+
+ownership:
+  driEmail: mehar.grewal@mongodb.com
+
+env:
+  NODE_ENV: staging
+  # AWS region for IRSA (no credentials needed)
+  AWS_REGION: us-east-1
+  # Internal K8s service URL for backend communication (server-side only)
+  INTERNAL_API_URL: http://document-intelligence-web-app:80
+  # Browser-facing BIAN Data Model Explorer URL, served to the client via /api/config
+  BIAN_MODEL_URL: https://leafy-bank-bian-model.industrysolutions.staging.corp.mongodb.com
+
+envSecrets:
+  NEXT_PUBLIC_API_URL: document-intelligence-ui
+  NODE_ENV: document-intelligence-ui
+
+## ----------------------------- Cloud Specific Configurations -----------------------------
+
+# Add IRSA configuration here, role here gives access to bedrock, s3, aws secrets manager
+serviceAccount:
+  enabled: true
+  irsa:
+    accountId: "275662791714"
+    roleName: "kanopy-staging-cicd-irsa"
