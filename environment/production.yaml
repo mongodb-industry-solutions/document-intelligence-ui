@@ -25,4 +25,4 @@ serviceAccount:
     roleName: "kanopy-prod-cicd-irsa"
 image:
   repository: 795250896452.dkr.ecr.us-east-1.amazonaws.com/industrysolutions/document-intelligence-ui
-  tag: prod-856a028-152
+  tag: set-by-pipeline
